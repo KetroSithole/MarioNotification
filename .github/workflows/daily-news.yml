@@ -1,0 +1,23 @@
+name: Daily SA news to Discord
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # 06:00 UTC = 08:00 South Africa time (SAST, UTC+2)
+  workflow_dispatch:       # adds a "Run workflow" button for manual tests
+
+jobs:
+  send-news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch headlines and post to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TZ: Africa/Johannesburg   # so dates in the message are SA dates
+        run: python main.py

@@ -1,0 +1,8 @@
+# Secret - never commit the webhook URL
+.env
+
+# Local output
+log.txt
+news/
+run_*.txt
+__pycache__/
